@@ -336,3 +336,52 @@ body{background:var(--night);color:var(--mist)}
   .auth-scene-depth,.auth-scene-image,.auth-scene-light,.auth-scene-foreground,.auth-scene-copy,.auth-scene-coordinate{transition:none!important;will-change:auto}
   .auth-hint-orbit{animation:none}
 }
+
+
+/* Refinements: restore image clarity and remove duplicate card actions */
+.auth-scene-light,
+.auth-scene-foreground,
+.auth-scene-grain{display:none!important}
+.auth-scene-image{filter:none!important;opacity:1!important}
+.auth-scene-copy{ text-shadow:0 2px 12px rgba(0,0,0,.42); }
+.auth-scene-coordinate{text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.auth-scene-edge{border-color:rgba(235,246,226,.12)}
+
+.field-card{display:flex;flex-direction:column;min-width:280px}
+.field-card .card-photo{flex:0 0 auto;height:clamp(350px,46vw,590px)}
+.field-card .card-photo:after{display:none!important}
+.field-card .card-info{
+  position:relative!important;inset:auto!important;
+  left:auto!important;right:auto!important;bottom:auto!important;
+  padding:20px 2px 0!important;
+  pointer-events:auto!important;
+}
+.field-card .card-kicker{color:#aab9a5}
+.field-card .card-title{color:#f3f6ec;margin:12px 0 5px}
+.field-card .card-info>i{color:#aebca8}
+.field-card .card-info>p{color:#bdcbb7;max-width:390px;line-height:1.8;margin:10px 0 16px}
+.field-card .card-bottom{margin-top:auto;padding-top:13px}
+.field-card .save-mini{background:transparent;border-color:#dcebdc65;color:#edf3e8}
+.field-card .save-mini:hover,.field-card .save-mini.active{background:var(--acid);border-color:var(--acid);color:#0a1711}
+.field-card .card-number{z-index:2}
+.field-card .card-photo:hover{filter:saturate(1.06)}
+.field-card .card-photo:hover:after{display:none!important}
+
+.hero-cinematic .hero-copy h1{
+  max-width:820px;
+  font-size:clamp(58px,6.4vw,94px);
+  line-height:.91;
+  letter-spacing:-.075em;
+}
+.hero-cinematic .hero-lede{max-width:510px;font-size:14px;line-height:1.85;color:#d0dccb}
+.hero-cinematic .hero-index-mark i{font-style:normal}
+.hero-cinematic .hero-orbit{opacity:.78}
+.atlas-manifesto span:not(.manifesto-mark){font-size:clamp(13px,1.35vw,19px);letter-spacing:.1em}
+.story-image-grain{background:linear-gradient(0deg,rgba(4,13,8,.28),transparent 40%)!important}
+.story-image-giant{text-shadow:0 3px 22px rgba(0,0,0,.25)!important}
+.section-top h2{max-width:850px}
+@media(max-width:680px){
+ .field-card .card-photo{height:clamp(300px,95vw,460px)}
+ .field-card .card-info{padding-top:17px!important}
+ .hero-cinematic .hero-copy h1{font-size:clamp(52px,13vw,82px);line-height:.93}
+}
