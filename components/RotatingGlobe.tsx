@@ -17,17 +17,19 @@ export default function RotatingGlobe() {
       const node = host.current;
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-      camera.position.z = 4.15;
+      const defaultZoom = 5.15;
+      camera.position.z = defaultZoom;
 
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "low-power" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setClearColor(0x000000, 0);
+      renderer.domElement.style.cssText = "display:block;width:100%;height:100%;background:transparent;border:0;outline:0";
       node.appendChild(renderer.domElement);
 
       const globeGroup = new THREE.Group();
       scene.add(globeGroup);
 
-      const geometry = new THREE.SphereGeometry(1.32, 64, 64);
+      const geometry = new THREE.SphereGeometry(1.22, 72, 72);
       const material = new THREE.MeshPhongMaterial({
         color: 0xffffff,
         shininess: 12,
@@ -37,8 +39,8 @@ export default function RotatingGlobe() {
       globeGroup.add(earth);
 
       const atmosphere = new THREE.Mesh(
-        new THREE.SphereGeometry(1.365, 48, 48),
-        new THREE.MeshBasicMaterial({ color: 0x9ccf9d, transparent: true, opacity: 0.12, side: THREE.BackSide })
+        new THREE.SphereGeometry(1.265, 56, 56),
+        new THREE.MeshBasicMaterial({ color: 0x9ccf9d, transparent: true, opacity: 0.12, side: THREE.BackSide, depthWrite: false })
       );
       globeGroup.add(atmosphere);
 
@@ -88,6 +90,34 @@ export default function RotatingGlobe() {
       const observer = new ResizeObserver(resize);
       observer.observe(node);
 
+      const pointers = new Map<number, { x: number; y: number }>();
+      let pinchDistance = 0;
+      let dragging = false;
+      let lastX = 0, lastY = 0, velocityX = 0, velocityY = 0, activeUntil = 0;
+      const clampZoom = (value: number) => THREE.MathUtils.clamp(value, 3.35, 7.2);
+      const down = (e: PointerEvent) => {
+        pointers.set(e.pointerId, {x:e.clientX,y:e.clientY});
+        node.setPointerCapture(e.pointerId);
+        dragging = true; lastX=e.clientX; lastY=e.clientY; velocityX=velocityY=0;
+        activeUntil=performance.now()+1800;
+        if(pointers.size===2){const [a,b]=[...pointers.values()];pinchDistance=Math.hypot(a.x-b.x,a.y-b.y);}
+      };
+      const move = (e: PointerEvent) => {
+        if(!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+        if(pointers.size===2){const [a,b]=[...pointers.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinchDistance)camera.position.z=clampZoom(camera.position.z+(pinchDistance-d)*.008);pinchDistance=d;activeUntil=performance.now()+1800;return;}
+        const dx=e.clientX-lastX,dy=e.clientY-lastY;
+        globeGroup.rotation.y+=dx*.006;
+        globeGroup.rotation.x=THREE.MathUtils.clamp(globeGroup.rotation.x+dy*.004,-1.15,1.15);
+        velocityX=dx*.0009;velocityY=dy*.0006;lastX=e.clientX;lastY=e.clientY;activeUntil=performance.now()+1800;
+      };
+      const up = (e: PointerEvent) => {pointers.delete(e.pointerId);if(pointers.size<2)pinchDistance=0;dragging=pointers.size>0;activeUntil=performance.now()+1800;};
+      const wheel = (e: WheelEvent) => {e.preventDefault();camera.position.z=clampZoom(camera.position.z+e.deltaY*.003);activeUntil=performance.now()+1800;};
+      const reset = () => {camera.position.z=defaultZoom;globeGroup.rotation.set(0,0,0);velocityX=velocityY=0;};
+      node.addEventListener("pointerdown",down);node.addEventListener("pointermove",move);
+      node.addEventListener("pointerup",up);node.addEventListener("pointercancel",up);
+      node.addEventListener("wheel",wheel,{passive:false});node.addEventListener("dblclick",reset);
+
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let visible = true;
       const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
@@ -95,8 +125,12 @@ export default function RotatingGlobe() {
       let frame = 0;
       const render = () => {
         if (visible && !document.hidden) {
-          if (!reduced) {
-            globeGroup.rotation.y += 0.0019;
+          const userActive = dragging || performance.now() < activeUntil;
+          if (!reduced && !userActive) {
+            globeGroup.rotation.y += 0.0014 + velocityX;
+            globeGroup.rotation.x += velocityY;
+            velocityX *= 0.94;
+            velocityY *= 0.94;
             stars.rotation.y -= 0.00012;
           }
           renderer.render(scene, camera);
@@ -109,6 +143,9 @@ export default function RotatingGlobe() {
         cancelAnimationFrame(frame);
         observer.disconnect();
         visibility.disconnect();
+        node.removeEventListener("pointerdown",down);node.removeEventListener("pointermove",move);
+        node.removeEventListener("pointerup",up);node.removeEventListener("pointercancel",up);
+        node.removeEventListener("wheel",wheel);node.removeEventListener("dblclick",reset);
         geometry.dispose();
         material.map?.dispose();
         material.dispose();
@@ -132,7 +169,7 @@ export default function RotatingGlobe() {
       <div className="earth-orbit earth-orbit-b" />
       <div className="earth-caption"><span className="earth-live-dot" /> ONE PLANET · COUNTLESS LIVING WORLDS</div>
       <span className="earth-coordinate earth-coordinate-north">EARTH / 001</span>
-      <span className="earth-coordinate earth-coordinate-south">ROTATING FIELD STUDY</span>
+      <span className="earth-coordinate earth-coordinate-south">DOUBLE-CLICK TO RESET</span>
     </div>
   );
 }
