@@ -2,7 +2,9 @@ import { auth } from "@/lib/auth/server";
 
 export default auth.middleware({
   loginUrl: "/auth/sign-in",
-  publicRoutes: ["/", "/auth/sign-in", "/auth/sign-up", "/api/auth/*", "/api/health"],
+  // Neon Auth keeps its own auth UI and API endpoints public by default.
+  // Only the editorial landing page is explicitly public here.
+  publicRoutes: ["/"],
 });
 
 export const config = {
