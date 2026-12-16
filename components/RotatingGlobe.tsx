@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { Material } from "three";
 
 export default function RotatingGlobe() {
   const host = useRef<HTMLDivElement>(null);
@@ -112,9 +113,9 @@ export default function RotatingGlobe() {
         material.map?.dispose();
         material.dispose();
         atmosphere.geometry.dispose();
-        (atmosphere.material as THREE.Material).dispose();
+        (atmosphere.material as Material).dispose();
         starsGeometry.dispose();
-        (stars.material as THREE.Material).dispose();
+        (stars.material as Material).dispose();
         renderer.dispose();
         renderer.domElement.remove();
       };
