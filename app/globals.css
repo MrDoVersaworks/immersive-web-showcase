@@ -409,3 +409,36 @@ body{background:var(--night);color:var(--mist)}
  .earth-coordinate{font-size:6px}
 }
 @media(prefers-reduced-motion:reduce){.earth-orbit{animation:none}}
+
+
+/* Earth globe: free-floating canvas with direct pointer interaction */
+.hero-cinematic .hero-orbit{
+  pointer-events:auto!important;
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.earth-experience,.earth-canvas{
+  overflow:visible!important;
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+}
+.earth-canvas{
+  touch-action:none;
+  cursor:grab;
+  -webkit-tap-highlight-color:transparent;
+}
+.earth-canvas:active{cursor:grabbing}
+.earth-canvas canvas{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.earth-orbit{pointer-events:none}
+@media(max-width:680px){
+  .hero-cinematic .hero-orbit{pointer-events:auto!important}
+}
