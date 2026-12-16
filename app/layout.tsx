@@ -1,0 +1,4 @@
+import type{Metadata,Viewport}from"next";import"./globals.css";
+export const metadata:Metadata={title:"Unseen Atlas — A field guide to the extraordinary living world",description:"Explore overlooked habitats, remarkable species, and the small wonders that make our living world extraordinary.",applicationName:"Unseen Atlas",openGraph:{title:"Unseen Atlas",description:"A field guide to the extraordinary living world.",type:"website"}};
+export const viewport:Viewport={themeColor:"#f4f1e8",width:"device-width",initialScale:1};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body>{children}</body></html>}
