@@ -2,9 +2,9 @@
 
 # UNSEEN ATLAS
 
-### A field guide to the extraordinary living world.
+### An immersive, cinematic exploration of the living world.
 
-Explore overlooked habitats, remarkable species, and the small wonders that reward a closer look.
+Discover remarkable species, explore the habitats they depend on, and keep a personal field journal.
 
 [**Open the live experience ↗**](https://immersive-web-showcase-chi.vercel.app) · [Source code](https://github.com/MrDoVersaworks/immersive-web-showcase)
 
@@ -21,9 +21,9 @@ Explore overlooked habitats, remarkable species, and the small wonders that rewa
 
 ## The experience
 
-Unseen Atlas is an editorial-style biodiversity explorer inspired by natural-history field journals, museum catalogues, and the quiet atmosphere of the outdoors.
+Unseen Atlas is a cinematic biodiversity experience built around immersive imagery, expressive typography, atmospheric motion, and a dark, nature-inspired visual direction.
 
-The interface pairs a warm paper palette, botanical greens, considered typography, and restrained motion with a practical discovery flow. It is designed to feel like browsing a field journal rather than operating a conventional dashboard.
+The interface uses deep forest tones, vivid lime accents, layered photographic scenes, and an interactive rotating 3D Earth in the hero. Scroll-linked transitions, animated details, and responsive layouts give the experience a sense of depth and movement while keeping the species discovery experience accessible.
 
 ## What you can do
 
@@ -37,11 +37,9 @@ The interface pairs a warm paper palette, botanical greens, considered typograph
 | Sync | Signed-in users can store and retrieve saved entries through Neon Postgres. |
 | Account | Register, sign in, maintain a session, view a protected journal, and sign out. |
 
-## Screenshots
+## Live experience
 
-The production site is live at **[immersive-web-showcase-chi.vercel.app](https://immersive-web-showcase-chi.vercel.app)**.
-
-Actual desktop and mobile screenshots are intentionally not embedded yet: the deployment's access protection prevents an unauthenticated screenshot service from capturing the page. This section is reserved for verified captures rather than illustrative mockups presented as real product screenshots.
+Explore the deployed website: **[immersive-web-showcase-chi.vercel.app](https://immersive-web-showcase-chi.vercel.app)**.
 
 ## Technology
 
@@ -51,6 +49,7 @@ Actual desktop and mobile screenshots are intentionally not embedded yet: the de
 | UI | React 19 + TypeScript |
 | Styling | Tailwind CSS + responsive custom CSS |
 | Motion | Motion for React |
+| 3D visual | Interactive rotating Earth |
 | Icons | Lucide React |
 | Authentication | Neon Managed Auth (Better Auth) |
 | Database | Neon Postgres |
